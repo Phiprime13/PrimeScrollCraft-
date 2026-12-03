@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Scroll System – Primere</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0f0f12;
+      color: #e8e8e8;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Progress bar at the top */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: #f5a623;
+      width: 0%;
+      z-index: 100;
+      transition: width 0.05s linear;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section-inner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 1.8rem; color: #f5a623; }
+
+    p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      opacity: 0.6;
+      border-left: 3px solid #f5a623;
+      padding-left: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Simple parallax layer */
+    .parallax {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, #1a1a24 0%, transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress"></div>
+
+  <!-- Section 1 -->
+  <section data-section>
+    <div class="parallax"></div>
+    <div class="section-inner">
+      <h1>Your Scroll System</h1>
+      <p>This is the base. Fully yours. No external tools, no free-tier limits.</p>
+      <p>Scroll down. Watch the sections come in and the progress bar move.</p>
+      <div class="note">Edit this file on your phone → save → push to GitHub Pages when ready.</div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section data-section>
+    <div class="section-inner">
+      <h2>How it works</h2>
+      <p>Each section starts hidden. When it enters the viewport it fades and slides up.</p>
+      <p>The orange bar at the top tracks how far you’ve scrolled through the whole page.</p>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section data-section>
+    <div class="section-inner">
+      <h2>What you can add next</h2>
+      <p>• Pin a section while content scrolls over it<br>
+         • Horizontal rails<br>
+         • Number counters that run on scroll<br>
+         • Background color shifts<br>
+         • Frame-scrubbed images (later)</p>
+      <div class="note">We’ll expand this one piece at a time when you’re ready.</div>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section data-section>
+    <div class="section-inner">
+      <h2>Ready</h2>
+      <p>This file is yours. Save it, rename it, break it, rebuild it.</p>
+      <p>When you want the next layer (pinned sections, better motion, or the HyperFrames-style composition later), just say so.</p>
+    </div>
+  </section>
+
+  <script>
+    // Progress bar
+    const progress = document.getElementById('progress');
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = percent + '%';
+    }
+
+    // Reveal sections when they enter view
+    const sections = document.querySelectorAll('[data-section] .section-inner');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.25
+    });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Run progress on scroll
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  </script>
+</body>
+</html>

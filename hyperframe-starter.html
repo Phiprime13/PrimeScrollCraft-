@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime HyperFrame Composition</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0c0c0f;
+      color: #f0f0f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    #root {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 8vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      opacity: 0.8;
+      max-width: 28ch;
+    }
+    .accent {
+      color: #f5a623;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Composition root -->
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="8"
+    data-width="1080"
+    data-height="1920"
+  >
+
+    <!-- Clip 1: Title -->
+    <section
+      class="clip"
+      data-start="0"
+      data-duration="3.5"
+      data-track-index="1"
+      id="title-clip"
+    >
+      <h1 id="title">Prime<br><span class="accent">HyperFrame</span></h1>
+      <p id="subtitle">Your composition. Fully owned.</p>
+    </section>
+
+    <!-- Clip 2: Second message -->
+    <section
+      class="clip"
+      data-start="3.2"
+      data-duration="4.8"
+      data-track-index="1"
+      id="second-clip"
+      style="opacity: 0;"
+    >
+      <h1 id="line2">Built on phone.<br>Ready for later.</h1>
+      <p id="line2-sub">When you can render, this same file becomes video.</p>
+    </section>
+
+  </div>
+
+  <script>
+    // Simple timeline for browser preview
+    // (HyperFrames will drive this later with its own seek system)
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+
+    // Title entrance
+    tl.fromTo("#title", 
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+      0.3
+    )
+    .fromTo("#subtitle",
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" },
+      0.7
+    )
+
+    // Crossfade to second clip
+    .to("#title-clip", { opacity: 0, duration: 0.6, ease: "power1.in" }, 3.0)
+    .to("#second-clip", { opacity: 1, duration: 0.6, ease: "power1.out" }, 3.1)
+
+    .fromTo("#line2",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+      3.3
+    )
+    .fromTo("#line2-sub",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
+      3.7
+    )
+
+    // Hold then fade out for loop
+    .to("#second-clip", { opacity: 0, duration: 0.8, ease: "power1.in" }, 7.2);
+
+    // Expose for HyperFrames later
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = tl;
+  </script>
+</body>
+</html>

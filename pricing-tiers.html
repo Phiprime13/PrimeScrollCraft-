@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Web Builds – Pricing Tiers</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0c0c0f;
+      color: #f0f0f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    #root {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .tier-card {
+      background: #16161c;
+      border: 1px solid #2a2a35;
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      width: 100%;
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .price {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #f5a623;
+      margin: 0.5rem 0 0.25rem;
+    }
+    .label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+    .name {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .features {
+      list-style: none;
+      text-align: left;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+    .features li {
+      margin-bottom: 0.35rem;
+    }
+    .features li::before {
+      content: "• ";
+      color: #f5a623;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .sub {
+      font-size: 1rem;
+      opacity: 0.7;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div
+    id="root"
+    data-composition-id="pricing"
+    data-start="0"
+    data-duration="14"
+    data-width="1080"
+    data-height="1920"
+  >
+
+    <!-- Intro -->
+    <section class="clip" data-start="0" data-duration="3" data-track-index="1" id="intro">
+      <h1>Prime Web Builds</h1>
+      <p class="sub">Choose the level that fits your hustle</p>
+    </section>
+
+    <!-- Tier 1 – Starter ($150) -->
+    <section class="clip" data-start="2.8" data-duration="4" data-track-index="1" id="tier1">
+      <div class="tier-card" id="card1">
+        <div class="label">Starter</div>
+        <div class="name">One-Page Site</div>
+        <div class="price">$150</div>
+        <ul class="features">
+          <li>Mobile-first design</li>
+          <li>Payment buttons included</li>
+          <li>Free GitHub Pages hosting</li>
+          <li>1 round of changes</li>
+          <li>24–48 hour turnaround</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tier 2 – Growth -->
+    <section class="clip" data-start="6.5" data-duration="4" data-track-index="1" id="tier2">
+      <div class="tier-card" id="card2">
+        <div class="label">Growth</div>
+        <div class="name">Multi-Section + Extras</div>
+        <div class="price">$275</div>
+        <ul class="features">
+          <li>Everything in Starter</li>
+          <li>Extra sections & layout</li>
+          <li>Basic interactive elements</li>
+          <li>Custom form or links</li>
+          <li>2 rounds of changes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tier 3 – Pro -->
+    <section class="clip" data-start="10.2" data-duration="3.8" data-track-index="1" id="tier3">
+      <div class="tier-card" id="card3">
+        <div class="label">Pro</div>
+        <div class="name">Interactive App Style</div>
+        <div class="price">$450</div>
+        <ul class="features">
+          <li>Everything in Growth</li>
+          <li>Custom interactive features</li>
+          <li>Advanced layout & motion</li>
+          <li>Priority build</li>
+          <li>3 rounds of changes</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+
+    // Intro
+    tl.fromTo("#intro h1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.3)
+      .fromTo("#intro .sub", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.6)
+      .to("#intro", { opacity: 0, duration: 0.5 }, 2.5);
+
+    // Tier 1
+    tl.fromTo("#card1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.9)
+      .to("#tier1", { opacity: 0, duration: 0.5 }, 6.3);
+
+    // Tier 2
+    tl.fromTo("#card2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 6.6)
+      .to("#tier2", { opacity: 0, duration: 0.5 }, 10.0);
+
+    // Tier 3
+    tl.fromTo("#card3", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 10.3)
+      .to("#tier3", { opacity: 0, duration: 0.6 }, 13.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines.pricing = tl;
+  </script>
+</body>
+</html>
